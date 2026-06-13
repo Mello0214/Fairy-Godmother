@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You</title>
+  <style>
+    :root {
+      --bg1: #070707;
+      --bg2: #17110f;
+      --text: #f5eee8;
+      --muted: #cbbdb3;
+      --accent: #d7b38c;
+      --card: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Georgia, 'Times New Roman', serif;
+      background:
+        radial-gradient(circle at top, rgba(215, 179, 140, 0.16), transparent 32rem),
+        linear-gradient(160deg, var(--bg1), var(--bg2) 62%, #050505);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent 90%);
+    }
+
+    .wrap {
+      width: min(920px, 100%);
+      margin: 0 auto;
+      padding: 44px 18px 64px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 48px 18px 28px;
+      animation: fadeIn 1.2s ease both;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      margin-bottom: 12px;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      font-weight: 400;
+      font-size: clamp(2.2rem, 9vw, 5rem);
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 0.98rem;
+      margin-top: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .music {
+      margin: 26px auto 6px;
+      width: min(520px, 100%);
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.22);
+      border-radius: 20px;
+      padding: 16px 18px;
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .disc {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .music strong {
+      display: block;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .letter {
+      margin-top: 30px;
+      padding: clamp(24px, 5vw, 52px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      animation: fadeUp 1.4s ease both;
+    }
+
+    p {
+      margin: 0 0 1.35em;
+      font-size: clamp(1.02rem, 2.5vw, 1.18rem);
+    }
+
+    .soft {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .closing {
+      margin-top: 2.2rem;
+      padding-top: 1.7rem;
+      border-top: 1px solid var(--border);
+      color: var(--accent);
+      text-align: center;
+      font-size: 1.08rem;
+      letter-spacing: 0.03em;
+    }
+
+    .footer {
+      text-align: center;
+      color: rgba(245,238,232,0.58);
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem;
+      margin-top: 28px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding-top: 22px; }
+      .hero { padding-top: 34px; }
+      .music { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">A letter I never wanted to leave unsaid</div>
+      <h1>For You</h1>
+      <div class="subtitle">Read this slowly, when your heart is quiet.</div>
+      <div class="music" aria-label="Music suggestion">
+        <div class="disc">♪</div>
+        <div>
+          <strong>Lifetime — Ben&amp;Ben</strong>
+          <span>Suggested song while reading</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="letter">
+      <p>It’s been a while, how have you been? I really do hope that you’re okay.</p>
+
+      <p>First and foremost, I really don’t know what to tell you. But I’ll just say whatever I’m feeling right now.</p>
+
+      <p>Are you mad at me? If you are I’m really sorry. If ganito ako magisip. If I overplayed my role, if I over romanticized everything. I don’t know what happened to us but I want you to know that for me everything is real. I thought we had that connection that may lead to something special. I genuinely believed that.</p>
+
+      <p>I can handle the truth, I can handle rejection, but silence and uncertainty, I find it really heavy. Di ko na alam kung anong dapat isipin. Di ko alam kung bakit ka naging distant towards sakin kung may pinagdadaanan ka lang ba talaga dahil I showed you naman na I can be there for you. So bakit mo kailangan lumayo din sakin. You won’t talk to me anymore and that leads to an overwhelming confusion on my side. Na I didn’t do enough for you, na kung ako ba dahilan kung bakit ka naging distant? And what did I do wrong? But those are just questions na I don’t really want the answer talaga.</p>
+
+      <p>But kung sakaling di mo na talagang gusto makipagusap sakin. I really want you to know that I really do love you. From the very start hanggang ngayon. I didn’t allow myself to find another perfection sa iba dahil para sakin you’re perfect.</p>
+
+      <p>Sorry if I was so affectionate towards you. I really believed lang talaga na if you love someone, you say it. Not to put pressure on you na maging tayo. No. Ang gusto ko lang naman talaga paramdam sayo na dapat kang mahalin ng sobra dahil after all those traumas na nangyari sayo. Deserve mo yung pagmamahal na malinaw sayo. Na ikaw lang.</p>
+
+      <p>I’m sorry for long paragraphs. Maybe it made you feel uncomfortable. But I’d rather tell you what I feel rather than regret not saying it for a long time.</p>
+
+      <p>I want you to know something clearly. I really don't hate you. I don't resent you, and I'm not angry at you. I've been hurt, confused, and overwhelmed trying to understand what happened between us, but despite all of that, I could never bring myself to hate you.</p>
+
+      <p>The truth is, I cared about you too much for that. Even now, when things feel different and I don't know where I stand anymore, a part of me still wants nothing but good things for you. If you've been struggling, I hope you're okay. If you've found happiness, then I'm genuinely happy for you too.</p>
+
+      <p>I don't expect anything from you after reading this. I’m not asking you to choose me, and I’m not asking you to explain everything if you don't want to. I just wanted you to know how much you are to me and how genuine my intentions were from the very beginning.</p>
+
+      <p>No matter what happened between us, thank you. Thank you for the conversations, the smiles, the memories, and for allowing me to be part of your life, even for a little while. You made me happy in ways you probably never realized.</p>
+
+      <p>And if this is where our story ends, then I'll accept it with a heavy heart but without resentment. I'll always wish for your happiness, your peace, and all the good things life has to offer you.</p>
+
+      <p class="soft">Take care of yourself. You'll always have a special place in my heart.</p>
+
+      <div class="closing">Goodbye, for now.</div>
+    </article>
+
+    <div class="footer">Made for one person, but written without a name.</div>
+  </main>
+</body>
+</html>
